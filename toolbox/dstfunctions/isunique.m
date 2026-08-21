@@ -8,8 +8,8 @@ function [answer,idx] = isunique(usevals,isvals,ignoreInvalid)
 % USAGE
 %   [answer,idx] = isunique(usevals,isvals)
 % INPUT
-%   usevals - vector to be checked can be cell array, numeric, datetime or
-%             duration
+%   usevals - vector to be checked can be cell array, string array, numeric, 
+%             datetime or duration
 %   isvals        : true  -> return indices of unique values (default)
 %                   false -> return indices of non-unique values
 %   ignoreInvalid : true  -> exclude NaN, NaT, empty cells from test (default)
@@ -45,6 +45,8 @@ function [answer,idx] = isunique(usevals,isvals,ignoreInvalid)
         % Empty cells count as invalid
         invalidMask = cellfun(@isempty, usevals); 
     elseif iscategorical(usevals)
+        invalidMask = [];
+    elseif isstring(usevals)
         invalidMask = [];
     else
         error('Unsupported data type for uniqueness check.');

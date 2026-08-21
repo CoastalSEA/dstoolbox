@@ -985,7 +985,7 @@ classdef (ConstructOnLoad) dstable < dynamicprops & matlab.mixin.SetGet & matlab
             %NB behaviour of custom properties changed in v2024b 
             %earlier versions just used first table, now uses first table
             %that has CustomProperties assigned
-            newdst = updateCustomProperties(newdst,[{obj1},varargin(:)']);
+            newdst = updateCustomProperties(newdst,obj1,varargin{:});
 
             %--------------------------------------------------------------
             function newdst = issueWarning(idx)
