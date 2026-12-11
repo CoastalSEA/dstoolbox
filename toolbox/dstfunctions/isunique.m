@@ -39,8 +39,10 @@ function [answer,idx] = isunique(usevals,isvals,ignoreInvalid)
     % --- Identify invalid values (NaN or NaT) ----------------------------
     if isnumeric(usevals)
         invalidMask = isnan(usevals);    
-    elseif isdatetime(usevals) || isduration(usevals)
-        invalidMask = isnat(usevals);    
+    elseif isdatetime(usevals)
+        invalidMask = isnat(usevals);
+   elseif isduration(usevals) 
+       invalidMask = isnan(usevals);  
     elseif iscell(usevals)
         % Empty cells count as invalid
         invalidMask = cellfun(@isempty, usevals); 
